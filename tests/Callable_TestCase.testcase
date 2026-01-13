@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<testCase guid="b7693d24-bcd3-45fc-ba57-afdf35267ba0" visibility="Internal">
+  <summary/>
+  <steps>
+    <apiCall apiId="com.provar.plugins.forcedotcom.core.testapis.ApexConnect" guid="e286643f-7904-4bd6-9577-96a6074a7f5c" name="ApexConnect" testItemId="1" title="Salesforce Connect: OAuthslsConn (Test)">
+      <arguments>
+        <argument id="connectionName">
+          <value class="value" valueClass="string">OAuthslsConn</value>
+        </argument>
+        <argument id="connectionId">
+          <value class="value" valueClass="id">afcc7ed6-ca46-4108-b251-92f8c0444b0f</value>
+        </argument>
+        <argument id="resultName">
+          <value class="value" valueClass="string">OAuthslsConn</value>
+        </argument>
+        <argument id="resultScope">
+          <value class="value" valueClass="string">Test</value>
+        </argument>
+        <argument id="uiApplicationName">
+          <value class="value" valueClass="string">LightningSales</value>
+        </argument>
+        <argument id="quickUiLogin">
+          <value class="value" valueClass="boolean">true</value>
+        </argument>
+        <argument id="closeAllPrimaryTabs">
+          <value class="value" valueClass="boolean">true</value>
+        </argument>
+        <argument argId="3b8810e8-280b-473d-9fc9-7d79689ca154" id="reuseConnectionName">
+          <value class="variable">
+            <path element="reuseConnectionName"/>
+          </value>
+        </argument>
+        <argument id="alreadyOpenBehaviour">
+          <value class="value" valueClass="string">Reuse</value>
+        </argument>
+        <argument id="privateBrowsingMode"/>
+        <argument id="enableObjectIdLogging">
+          <value class="value" valueClass="boolean">true</value>
+        </argument>
+        <argument id="autoCleanup"/>
+        <argument id="cleanupConnectionName"/>
+        <argument id="logFileLocation"/>
+        <argument id="username"/>
+        <argument id="password"/>
+        <argument id="securityToken"/>
+        <argument id="environment"/>
+        <argument id="lightningMode">
+          <value class="value" valueClass="string">default</value>
+        </argument>
+        <argument id="webBrowser"/>
+      </arguments>
+    </apiCall>
+    <apiCall apiId="com.provar.plugins.bundled.apis.io.Write" guid="cbf49f3d-2ee7-4c36-9c97-a51b969ec676" name="Write" testItemId="2" title="Write: {SourceData}=&gt;templates/Cases Data.xlsx">
+      <arguments>
+        <argument id="data">
+          <value class="variable">
+            <path element="SourceData"/>
+          </value>
+        </argument>
+        <argument id="connectionId">
+          <value class="value"/>
+        </argument>
+        <argument id="dataUrl">
+          <value class="excelTarget" sheetWriteMode="APPEND">
+            <workbookPath class="value" valueClass="string">templates/Cases Data.xlsx</workbookPath>
+            <worksheetName class="value" valueClass="string">Case Information</worksheetName>
+          </value>
+        </argument>
+        <argument id="targetDescription">
+          <value class="value" valueClass="string">templates/Cases Data.xlsx</value>
+        </argument>
+      </arguments>
+      <generatedParameters/>
+    </apiCall>
+  </steps>
+  <params>
+    <param linkedToUrl="provar:hasvalue:3b8810e8-280b-473d-9fc9-7d79689ca154" name="reuseConnectionName" passwordVariableAllowed="true" title="Override Connection">
+      <summary>The name of an already opened connect to re-use.</summary>
+      <type>
+        <connectionType>
+          <constraints>
+            <valueConstraint name="variableName">true</valueConstraint>
+            <valueConstraint name="requiredCapabilities">sfSoapConnect</valueConstraint>
+          </constraints>
+        </connectionType>
+      </type>
+    </param>
+    <param name="SourceData" passwordVariableAllowed="true" title="SourceData">
+      <summary/>
+      <type>
+        <textType>
+          <constraints>
+            <valueConstraint name="minLength">0</valueConstraint>
+            <valueConstraint name="maxLength">9999</valueConstraint>
+          </constraints>
+        </textType>
+      </type>
+    </param>
+  </params>
+  <args>
+    <argument id="reuseConnectionName"/>
+    <argument id="SourceData"/>
+  </args>
+</testCase>

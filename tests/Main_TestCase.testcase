@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<testCase guid="4e4fb0b9-3290-4d83-9066-397ef5b826a9">
+  <summary/>
+  <steps>
+    <apiCall apiId="com.provar.plugins.forcedotcom.core.testapis.ApexConnect" guid="cee08396-0fd1-4636-9eac-b42f2dc6949e" name="ApexConnect" testItemId="1" title="Salesforce Connect: OAuthslsConn (Test)">
+      <arguments>
+        <argument id="connectionName">
+          <value class="value" valueClass="string">OAuthslsConn</value>
+        </argument>
+        <argument id="connectionId">
+          <value class="value" valueClass="id">afcc7ed6-ca46-4108-b251-92f8c0444b0f</value>
+        </argument>
+        <argument id="resultName">
+          <value class="value" valueClass="string">OAuthslsConn</value>
+        </argument>
+        <argument id="resultScope">
+          <value class="value" valueClass="string">Test</value>
+        </argument>
+        <argument id="uiApplicationName">
+          <value class="value" valueClass="string">LightningSales</value>
+        </argument>
+        <argument id="quickUiLogin">
+          <value class="value" valueClass="boolean">true</value>
+        </argument>
+        <argument id="closeAllPrimaryTabs">
+          <value class="value" valueClass="boolean">true</value>
+        </argument>
+        <argument id="reuseConnectionName"/>
+        <argument id="alreadyOpenBehaviour">
+          <value class="value" valueClass="string">Fail</value>
+        </argument>
+        <argument id="privateBrowsingMode"/>
+        <argument id="enableObjectIdLogging">
+          <value class="value" valueClass="boolean">true</value>
+        </argument>
+        <argument id="autoCleanup"/>
+        <argument id="cleanupConnectionName"/>
+        <argument id="logFileLocation"/>
+        <argument id="username"/>
+        <argument id="password"/>
+        <argument id="securityToken"/>
+        <argument id="environment"/>
+        <argument id="lightningMode">
+          <value class="value" valueClass="string">default</value>
+        </argument>
+        <argument id="webBrowser"/>
+      </arguments>
+    </apiCall>
+    <apiCall apiId="com.provar.plugins.bundled.apis.control.StepGroup" guid="f471e595-7f33-40dd-b4f2-56c6b1ab46fb" name="StepGroup" testItemId="3" title="ReadCaseFile">
+      <arguments>
+        <argument id="description">
+          <value class="value" valueClass="string">ReadCaseFile</value>
+        </argument>
+        <argument id="connectionId">
+          <value class="value"/>
+        </argument>
+      </arguments>
+      <parameterValueSources>
+        <parameterValueSource variableName="SourceData" variableScope="Test">
+          <cacheToken>C:/Users/Admin/Provar/workspace-DemoCaseWriteAPI/DemoCaseWriteAPI/templates/Cases Data.xlsx;1767771626516</cacheToken>
+          <cachedParameters>
+            <apiParam name="Status"/>
+            <apiParam name="Priority"/>
+            <apiParam name="Origin"/>
+            <apiParam name="CnName"/>
+            <apiParam name="AccName"/>
+            <apiParam name="Type"/>
+            <apiParam name="CsReason"/>
+            <apiParam name="Email"/>
+            <apiParam name="Company"/>
+            <apiParam name="WbName"/>
+            <apiParam name="WbPhone"/>
+            <apiParam name="Product"/>
+            <apiParam name="RqNumber"/>
+            <apiParam name="Liability"/>
+            <apiParam name="Violation"/>
+            <apiParam name="Subject"/>
+            <apiParam name="Description"/>
+            <apiParam name="Comments"/>
+          </cachedParameters>
+          <sourceValue class="excelTarget" namesLocation="FirstRowOfRange" whereComparison="EqualTo">
+            <workbookPath class="value" valueClass="string">templates/Cases Data.xlsx</workbookPath>
+            <worksheetName class="value" valueClass="string">Case Information</worksheetName>
+            <valuesRange class="value"/>
+          </sourceValue>
+        </parameterValueSource>
+      </parameterValueSources>
+      <clauses>
+        <clause name="hidden" testItemId="4"/>
+      </clauses>
+    </apiCall>
+    <caseCall guid="2abd4876-213c-4b72-a62c-a071596cb37a" testCaseId="b7693d24-bcd3-45fc-ba57-afdf35267ba0" testCasePath="tests/Callable_TestCase.testcase" testItemId="2">
+      <arguments>
+        <argument id="reuseConnectionName">
+          <value class="value" valueClass="string">OAuthslsConn</value>
+        </argument>
+        <argument id="SourceData">
+          <value class="variable">
+            <path element="SourceData"/>
+          </value>
+        </argument>
+      </arguments>
+    </caseCall>
+  </steps>
+</testCase>
